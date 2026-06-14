@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitCraft - Interactive GitHub Profile README Builder</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+    <header class="app-header">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i data-lucide="github"></i>
+            </div>
+            <div class="logo-text">
+                <h1>GitCraft</h1>
+                <span>Interactive README & Portfolio Builder</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="git-status-badge">
+                <span class="status-dot green"></span>
+                <span class="status-label">Git Ready: 2.54.0</span>
+            </div>
+            <button id="theme-toggle" class="btn btn-icon" title="Temayı Değiştir">
+                <i data-lucide="sun"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Editor Sidebar (Left) -->
+        <section class="editor-panel">
+            <div class="panel-header">
+                <h2><i data-lucide="sliders"></i> Profil Özelleştirme</h2>
+                <p>GitHub profilinizi oluşturmak için bilgilerinizi girin.</p>
+            </div>
+
+            <div class="editor-sections">
+                <!-- Section 1: Kişisel Bilgiler -->
+                <div class="editor-section active" data-section="personal">
+                    <button class="section-trigger">
+                        <span><i data-lucide="user"></i> 1. Kişisel Bilgiler</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="input-name">Adınız Soyadınız</label>
+                            <input type="text" id="input-name" placeholder="Örn: Ahmet Yılmaz" value="Ahmet Yılmaz">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-username">GitHub Kullanıcı Adınız</label>
+                            <input type="text" id="input-username" placeholder="Örn: ahmetyilmaz" value="ahmetyilmaz">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-title">Profil Başlığı / Rolünüz</label>
+                            <input type="text" id="input-title" placeholder="Örn: Full Stack Developer" value="Full Stack Developer">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-bio">Kısa Biyografi</label>
+                            <textarea id="input-bio" rows="3" placeholder="Kendinizden kısaca bahsedin...">Teknolojiye meraklı, yenilikçi çözümler üretmeyi seven bir yazılım geliştiriciyim. Web teknolojileri üzerine odaklanıyorum.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Çalışma Alanları / Durum -->
+                <div class="editor-section" data-section="status">
+                    <button class="section-trigger">
+                        <span><i data-lucide="briefcase"></i> 2. Neler Yapıyorsunuz?</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="input-working-on">Şu An Ne Üzerinde Çalışıyorsunuz?</label>
+                            <input type="text" id="input-working-on" placeholder="Örn: Harika bir web uygulaması" value="Vite + React projeleri">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-learning">Şu An Ne Öğreniyorsunuz?</label>
+                            <input type="text" id="input-learning" placeholder="Örn: Kubernetes ve Go" value="TypeScript ve Next.js">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-collaborate">Hangi Konularda İşbirliğine Açıksınız?</label>
+                            <input type="text" id="input-collaborate" placeholder="Örn: Açık kaynak kodlu React projeleri" value="Açık kaynak kodlu projeler">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-ask-me">Hangi Konularda Soru Sorulabilir?</label>
+                            <input type="text" id="input-ask-me" placeholder="Örn: CSS, JS ve Web Tasarım" value="HTML, CSS, JavaScript">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-fun-fact">Eğlenceli Bir Bilgi (Fun Fact)</label>
+                            <input type="text" id="input-fun-fact" placeholder="Örn: Kahve içmeden kod yazamam" value="Kodu çalıştırmadan önce derleneceğine inanırım :)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Teknoloji Yığını (Tech Stack Badges) -->
+                <div class="editor-section" data-section="tech-stack">
+                    <button class="section-trigger">
+                        <span><i data-lucide="code-2"></i> 3. Teknoloji Yığınınız</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="section-content">
+                        <p class="section-subtitle">Profilinizde sergilemek istediğiniz teknolojileri seçin:</p>
+                        
+                        <div class="badge-categories">
+                            <div class="badge-category">
+                                <h4>Frontend</h4>
+                                <div class="badge-grid" data-category="frontend">
+                                    <!-- Badges will be generated via JS -->
+                                </div>
+                            </div>
+                            <div class="badge-category">
+                                <h4>Backend</h4>
+                                <div class="badge-grid" data-category="backend">
+                                    <!-- Badges will be generated via JS -->
+                                </div>
+                            </div>
+                            <div class="badge-category">
+                                <h4>Veritabanı & Cloud</h4>
+                                <div class="badge-grid" data-category="database-devops">
+                                    <!-- Badges will be generated via JS -->
+                                </div>
+                            </div>
+                            <div class="badge-category">
+                                <h4>Araçlar & Diğer</h4>
+                                <div class="badge-grid" data-category="tools">
+                                    <!-- Badges will be generated via JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: GitHub İstatistik Kartları -->
+                <div class="editor-section" data-section="stats">
+                    <button class="section-trigger">
+                        <span><i data-lucide="bar-chart-3"></i> 4. GitHub İstatistikleri</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="section-content">
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-stats-card" checked>
+                                <span>İstatistik Kartını Göster</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-lang-card" checked>
+                                <span>En Çok Kullanılan Diller Kartını Göster</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-streak-card" checked>
+                                <span>Katkı Serisi (Streak) Kartını Göster</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="chk-visitor-counter" checked>
+                                <span>Ziyaretçi Sayacını Göster</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stats-theme-select">Kart Teması</label>
+                            <select id="stats-theme-select">
+                                <option value="radical" selected>Radical</option>
+                                <option value="dark">Dark</option>
+                                <option value="tokyonight">Tokyo Night</option>
+                                <option value="meridiandark">Meridian Dark</option>
+                                <option value="onedark">One Dark</option>
+                                <option value="highcontrast">Yüksek Kontrast</option>
+                                <option value="dracula">Dracula</option>
+                                <option value="material-palenight">Material Palenight</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Sosyal Medya & İletişim -->
+                <div class="editor-section" data-section="socials">
+                    <button class="section-trigger">
+                        <span><i data-lucide="link"></i> 5. Sosyal Medya & İletişim</span>
+                        <i data-lucide="chevron-down" class="chevron"></i>
+                    </button>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="social-linkedin">LinkedIn Kullanıcı Adı</label>
+                            <input type="text" id="social-linkedin" placeholder="Örn: ahmetyilmaz" value="ahmetyilmaz">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-twitter">Twitter (X) Kullanıcı Adı</label>
+                            <input type="text" id="social-twitter" placeholder="Örn: ahmetyilmaz">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-instagram">Instagram Kullanıcı Adı</label>
+                            <input type="text" id="social-instagram" placeholder="Örn: ahmetyilmaz">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-website">Kişisel Web Sitesi</label>
+                            <input type="text" id="social-website" placeholder="Örn: https://ahmetyilmaz.dev">
+                        </div>
+                        <div class="form-group">
+                            <label for="social-email">E-posta Adresi</label>
+                            <input type="email" id="social-email" placeholder="Örn: ahmet@example.com" value="ahmet@example.com">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preview & Output Panel (Right) -->
+        <section class="preview-panel">
+            <div class="preview-tabs">
+                <button class="tab-btn active" data-tab="preview"><i data-lucide="eye"></i> Canlı Önizleme</button>
+                <button class="tab-btn" data-tab="code"><i data-lucide="code"></i> Markdown Kodları</button>
+                <button class="tab-btn" data-tab="portfolio"><i data-lucide="layout"></i> Portfolyo Görünümü</button>
+            </div>
+
+            <div class="tab-contents">
+                <!-- Tab 1: Live Preview -->
+                <div class="tab-content active" id="tab-preview">
+                    <div class="github-preview-box">
+                        <div class="github-preview-header">
+                            <div class="github-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="github-preview-title">
+                                <i data-lucide="file-text"></i> README.md
+                            </div>
+                        </div>
+                        <div class="github-preview-body markdown-body" id="preview-render-area">
+                            <!-- Live Rendered Content goes here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Raw Markdown Code -->
+                <div class="tab-content" id="tab-code">
+                    <div class="code-container">
+                        <div class="code-header">
+                            <span>README.md Markdown Kodu</span>
+                            <button id="copy-code-btn" class="btn btn-sm btn-primary">
+                                <i data-lucide="copy"></i> Kodu Kopyala
+                            </button>
+                        </div>
+                        <pre><code id="code-output-area"></code></pre>
+                    </div>
+                    <div class="instructions-card">
+                        <h3><i data-lucide="help-circle"></i> Bu Kodu GitHub Profilimde Nasıl Kullanırım?</h3>
+                        <ol>
+                            <li>GitHub hesabınıza giriş yapın.</li>
+                            <li><strong>GitHub kullanıcı adınızla aynı isimde</strong> yeni bir genel (public) depo oluşturun (Örn: <code>ahmetyilmaz/ahmetyilmaz</code>).</li>
+                            <li>Depoyu oluştururken <strong>"Add a README file"</strong> seçeneğini işaretleyin.</li>
+                            <li>Yukarıdaki kodu kopyalayın, oluşturduğunuz depodaki <code>README.md</code> dosyasını düzenleyin (edit) ve bu kodu yapıştırın.</li>
+                            <li>Dosyayı kaydedip commit edin. Harika profiliniz artık aktif!</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Interactive Developer Portfolio Showcase -->
+                <div class="tab-content" id="tab-portfolio">
+                    <div class="portfolio-container">
+                        <div class="portfolio-hero">
+                            <div class="portfolio-avatar">
+                                <i data-lucide="user" class="avatar-fallback"></i>
+                                <img id="portfolio-avatar-img" src="" alt="Avatar" style="display:none;">
+                            </div>
+                            <h2 id="portfolio-name">Ahmet Yılmaz</h2>
+                            <p id="portfolio-title">Full Stack Developer</p>
+                            <p id="portfolio-bio" class="portfolio-bio">Teknolojiye meraklı, yenilikçi çözümler üretmeyi seven bir yazılım geliştiriciyim.</p>
+                            <div class="portfolio-socials" id="portfolio-socials-list">
+                                <!-- Social badges go here -->
+                            </div>
+                        </div>
+
+                        <div class="portfolio-grid">
+                            <div class="portfolio-card" id="portfolio-card-about">
+                                <h3>Hakkımda & Neler Yapıyorum</h3>
+                                <ul class="portfolio-details-list" id="portfolio-status-list">
+                                    <!-- Rendered list of status items -->
+                                </ul>
+                            </div>
+
+                            <div class="portfolio-card">
+                                <h3>Teknoloji Yığınım</h3>
+                                <div class="portfolio-tech-list" id="portfolio-tech-list">
+                                    <!-- Rendered selected tech stack -->
+                                </div>
+                            </div>
+
+                            <div class="portfolio-card wide-card">
+                                <h3>GitHub Katkı ve İstatistikleri</h3>
+                                <div class="portfolio-stats-grid" id="portfolio-stats-images">
+                                    <!-- Interactive selected stats images -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 GitCraft. Ahmet Yılmaz'ın GitHub profilini düzenleme amacıyla sevgiyle tasarlandı. &hearts;</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
